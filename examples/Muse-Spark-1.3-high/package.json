@@ -1,0 +1,17 @@
+{
+  "name": "solstice-field-almanac",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Solstice Field Almanac — an original website template showcasing the full WICG HTML-in-Canvas API (2D, WebGL, WebGPU, workers).",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173",
+    "deploy": "bash ./deploy.sh"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "vite": "^6.0.0"
+  }
+}

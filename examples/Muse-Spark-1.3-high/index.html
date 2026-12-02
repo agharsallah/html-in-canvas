@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Solstice Field Almanac — HTML-in-Canvas template</title>
+  <meta name="description" content="An original website template that prints live, accessible HTML into canvas: 2D, WebGL, WebGPU and workers." />
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the almanac</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <p class="mast-brand"><span class="mast-mark" aria-hidden="true">❋</span> <span id="brandName">Solstice Field Almanac</span></p>
+      <nav aria-label="Sections" class="mast-nav">
+        <a href="#wall">Wall</a><a href="#units">Sizes</a><a href="#tilt">Board</a><a href="#vault">Vault</a><a href="#post">Post</a><a href="#care">Care</a>
+      </nav>
+      <p class="support" role="status"><span id="supportDot" class="dot" aria-hidden="true"></span><span id="supportLabel">Checking canvas support…</span></p>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="folio" aria-labelledby="heroTitle">
+      <div class="folio-copy">
+        <p class="kicker" id="heroKicker">High Meadow Seed Library presents</p>
+        <h1 id="heroTitle">The Solstice Field Almanac</h1>
+        <p class="lede" id="heroLede">Every poster on this wall is real, live HTML — forms, timetables and tickets — developed into canvas with the WICG HTML-in-Canvas API.</p>
+        <div class="folio-actions">
+          <a class="btn" href="#wall" id="ctaPrimary">Browse the seed wall</a>
+          <a class="btn ghost" href="#care" id="ctaSecondary">How the printing works</a>
+        </div>
+        <dl class="fairlist" id="fairList" aria-label="Solstice fair timetable"></dl>
+        <p class="hint">Tab through this page: every canvas control is a real button or field. Canvases never trap focus.</p>
+      </div>
+      <figure class="folio-poster">
+        <figcaption class="cap">Fig. A — the fair ticket, drawn live from HTML into 2D canvas</figcaption>
+        <canvas id="heroCanvas" content="drawable" role="img" tabindex="0"
+          aria-label="Live canvas poster of the solstice fair ticket. Use the buttons below to animate, crop and inspect it."></canvas>
+        <div class="poster-controls" role="group" aria-label="Ticket poster controls">
+          <button type="button" id="tickBtn" aria-pressed="true">Pause the clock</button>
+          <button type="button" id="cropBtn" aria-pressed="false">Crop to timetable</button>
+          <button type="button" id="lagBtn">Show next-frame lag</button>
+        </div>
+        <p class="readout" id="heroReadout" role="status">Paint events: 0</p>
+        <p class="readout dim" id="heroChanged">changedElements: —</p>
+      </figure>
+    </section>
+
+    <section class="spread" id="wall" aria-labelledby="wallTitle">
+      <header class="sec-head"><p class="sec-num">01</p><div><h2 id="wallTitle">The seed wall</h2><p class="standfirst">2D canvas · paint loop · four draw overloads · nested drawables</p></div></header>
+      <div class="sec-grid">
+        <canvas id="wallCanvas" content="drawable" role="img" tabindex="0" aria-label="Seed wall canvas. Four seed packets drawn from live HTML with different drawElementImage overloads."></canvas>
+        <div class="panel">
+          <h3>Packets (live HTML, drawable)</h3>
+          <div id="packetRow" class="packet-row"></div>
+          <div class="btnrow" role="group" aria-label="Seed wall controls">
+            <button type="button" id="wallShuffle">Shuffle prices</button>
+            <button type="button" id="wallSparkle" aria-pressed="false">Sparkle “you”</button>
+          </div>
+          <p class="readout" id="wallReadout" role="status"></p>
+          <p class="fine">Overloads used: 3-arg, 5-arg, source-crop 9-arg, detail 7-arg. “You” is a nested drawable drawn with its own call.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="spread" id="units" aria-labelledby="unitsTitle">
+      <header class="sec-head"><p class="sec-num">02</p><div><h2 id="unitsTitle">Paper sizes &amp; grains</h2><p class="standfirst">grid vs CSS px · DPR-crisp sizing · default-size readout</p></div></header>
+      <div class="sec-grid">
+        <canvas id="unitsCanvas" content="drawable" role="img" tabindex="0" aria-label="Units canvas comparing grid pixels and CSS pixels."></canvas>
+        <div class="panel">
+          <h3>Measure the paper</h3>
+          <p class="readout" id="unitsReadout" role="status">—</p>
+          <div class="btnrow"><button type="button" id="unitsBtn">Re-measure now</button></div>
+          <p class="fine">Grid px = <code>canvas.width/height</code> and draw args. CSS px = source rects, transforms, clips. Texture px = GPU size. Device px = <code>devicePixelContentBoxSize</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="spread" id="tilt" aria-labelledby="tiltTitle">
+      <header class="sec-head"><p class="sec-num">03</p><div><h2 id="tiltTitle">The tilted noticeboard</h2><p class="standfirst">WebGL upload · manual geometry · clip · hit-test order</p></div></header>
+      <div class="sec-grid">
+        <canvas id="tiltCanvas" content="drawable" role="img" tabindex="0" aria-label="Tilted noticeboard: two notices positioned in WebGL with manual geometry. Keyboard: left and right arrows slide the clip."></canvas>
+        <div class="panel">
+          <h3>Pin &amp; order the notices</h3>
+          <div class="btnrow" role="group" aria-label="Noticeboard controls">
+            <button type="button" id="clipBtn" aria-pressed="false">Clip the board</button>
+            <button type="button" id="frontBtn">Bring ember forward</button>
+            <button type="button" id="keepBtn" aria-pressed="false">Keep hit order</button>
+            <button type="button" id="unpinBtn">Unpin pine notice</button>
+          </div>
+          <p class="readout" id="tiltReadout" role="status">—</p>
+          <p class="fine">2D syncs geometry for you; WebGL does not — every placement here calls <code>updateElementGeometry</code> by hand.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="spread" id="vault" aria-labelledby="vaultTitle">
+      <header class="sec-head"><p class="sec-num">04</p><div><h2 id="vaultTitle">The night vault</h2><p class="standfirst">WebGPU texture · read-back rules · graceful fallback</p></div></header>
+      <div class="sec-grid">
+        <canvas id="vaultCanvas" content="drawable" role="img" tabindex="0" aria-label="Night vault canvas: a lantern ticket drawn through WebGPU when available."></canvas>
+        <div class="panel">
+          <h3>Lantern ticket</h3>
+          <p class="readout" id="vaultReadout" role="status">Starting WebGPU…</p>
+          <div class="btnrow"><button type="button" id="vaultBtn">Re-line the vault</button></div>
+          <p class="fine">Withheld from snapshots: cross-origin pixels, visited links, spellcheck, autofill, subpixel AA. Allowed: caret blink, forced-colors, scrollbars.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="spread" id="post" aria-labelledby="postTitle">
+      <header class="sec-head"><p class="sec-num">05</p><div><h2 id="postTitle">The post room</h2><p class="standfirst">workers · ElementImage transfer · batched geometry</p></div></header>
+      <div class="sec-grid">
+        <canvas id="postCanvas" width="640" height="360" role="img" tabindex="0" aria-label="Post room canvas: a stamp composed in a worker from a transferred element snapshot."></canvas>
+        <div class="panel">
+          <h3>Send a stamp by worker</h3>
+          <div class="btnrow" role="group" aria-label="Post room controls">
+            <button type="button" id="postBtn">Compose in worker</button>
+            <button type="button" id="geoBtn">Batch geometry update</button>
+          </div>
+          <p class="readout" id="postReadout" role="status">Worker idle.</p>
+          <p class="readout dim" id="geoLog">elementgeometryupdate: —</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="spread" id="care" aria-labelledby="careTitle">
+      <header class="sec-head"><p class="sec-num">06</p><div><h2 id="careTitle">Care &amp; fallback</h2><p class="standfirst">accessibility · focus · detection · degraded paper</p></div></header>
+      <div class="sec-grid care-grid">
+        <div class="panel">
+          <h3>What this browser can do</h3>
+          <ul class="checklist" id="supportList"></ul>
+        </div>
+        <div class="panel">
+          <h3>Try the care rules</h3>
+          <label class="field">Name on the ticket <input id="careName" type="text" value="Wren" autocomplete="name" /></label>
+          <div class="btnrow">
+            <button type="button" id="focusBtn">Draw focus ring in canvas</button>
+            <button type="button" id="paperBtn" aria-pressed="false">Force paper fallback</button>
+          </div>
+          <p class="readout" id="careReadout" role="status">—</p>
+          <p class="fine">Focus and carets paint inside snapshots. Hidden views go <code>inert</code>. Reduced motion disables the clock and confetti.</p>
+        </div>
+      </div>
+      <div class="paper-fallback" id="paperFallback" hidden>
+        <h3>Paper fallback (no canvas API)</h3>
+        <p>Your browser has no HTML-in-Canvas. The same live HTML is printed below — fully usable, no pixels lost.</p>
+        <div id="paperMirror" class="packet-row"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <p><strong id="brandFoot">Solstice Field Almanac</strong> · <span id="orgFoot">High Meadow Seed Library</span> · <span id="seasonFoot"></span></p>
+    <p class="fine">Original template. No code from the repo’s examples. API: WICG HTML-in-Canvas, Chrome 157+. Contact <a id="contactFoot" href="#">the library</a>.</p>
+  </footer>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
